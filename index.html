@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#0B0B0C">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -10,8 +13,8 @@
 <title>Covers</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&family=Reenie+Beanie&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="app.css?v=1797552426">
-<link rel="stylesheet" href="cover.css?v=1797552426">
+<link rel="stylesheet" href="app.css?v=1797553026">
+<link rel="stylesheet" href="cover.css?v=1797553026">
 <style>body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}.cr-list{padding:20px 18px 40px}.cr-list h1{font-size:34px;margin-bottom:18px}
 .turn{display:none}@media(orientation:portrait) and (max-width:600px){body:has(.cr.sheet) .turn{display:block;position:fixed;left:0;right:0;bottom:0;padding:10px;text-align:center;background:var(--red);color:#fff;font:600 14px var(--body);z-index:9}}</style>
 </head>
@@ -31,11 +34,12 @@
   window.MJ = {S: () => S, esc, app: document.getElementById("app"), toast, keep: f => f(), touch(){ S.activity[today()] = true; save(); }};
 })();
 </script>
-<script src="covers.js?v=1797552426"></script>
-<script src="cover.app.js?v=1797552426"></script>
+<script src="covers.js?v=1797553026"></script>
+<script src="cover.app.js?v=1797553026"></script>
 <script>
 const go = () => { if(!location.hash.startsWith("#/covers")) return location.replace("#/covers"); window.scrollTo(0, 0); window.COVERVIEW(); };
 addEventListener("hashchange", go); go();
+if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
 </body>
 </html>

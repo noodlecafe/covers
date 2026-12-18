@@ -167,6 +167,10 @@ function bar(){ const b = $("#crBar"); if(!b) return; const S = c.steps || [];
     <button class="cr-opt${climb ? " on" : ""}" data-crclimb title="While looping: a bit faster every 4 times">Speed up</button>
     <button class="cr-opt${hide ? " on" : ""}" data-crhide title="Play it from memory. Tap a chord to peek.">Hide chords</button></div>
   <div class="cr-b2">${sel ? `<span class="cr-loop">↻ ${name()}<span id="crN">${loops ? " · " + loops + " times" : ""}</span></span><button data-crclear>Whole song</button>${step >= 0 ? `<button class="cr-got" data-crgot>${seen().steps && seen().steps[step + 1] ? "Not yet" : "Got it ✓"}</button>` : ""}` : `<span>Tap a line to loop it. Drag over chords to loop just those.</span>`}</div>`;
+  const o = $(".cr-opts"); if(o) o.innerHTML = `<button class="cr-opt${climb ? " on" : ""}" data-crclimb>Speed up</button><p>While a part loops: a bit faster every 4 times, up to full speed.</p>
+    <button class="cr-opt${hide ? " on" : ""}" data-crhide>Hide chords</button><p>Play it from memory. Tap a chord to peek.</p>
+    ${Object.values(c.chords).some(d => d.easy) ? `${tg("creasy", easy ? "1" : "0", [["0", "Full"], ["1", "Easy"]])}<p>Full = the shapes he plays. Easy = fewer strings, same sound.</p>` : ""}
+    <button class="cr-opt" data-crfs>Full screen</button><p>Hides the browser bars. Best: add this page to your home screen, it then opens like an app.</p>`;
   const d = seen().steps || {}, nx = S.findIndex((_, i) => !d[i + 1]);
   $$(".cr-st").forEach((e, i) => { e.classList.toggle("done", !!d[i + 1]); e.classList.toggle("now", i === (step >= 0 ? step : nx)); e.querySelector("i").textContent = d[i + 1] ? "✓" : i + 1; });
   $$(".cr-c").forEach(e => { const i = +e.dataset.i; e.classList.toggle("in", !!sel && i >= sel[0] && i <= sel[1]); });
@@ -177,8 +181,10 @@ function go(i){ const s = c.steps[i]; if(s.src) src = s.src; else if(video("cove
 
 /* Scale the sheet so it fills the window exactly, on any screen. */
 function fit(){ const e = $(".cr.sheet"); if(!e) return; const W = document.documentElement.clientWidth, H = innerHeight - (document.querySelector(".top") || {offsetHeight: 0}).offsetHeight - 3;
-  e.style.zoom = 1; e.style.width = ""; const ph = innerHeight < 560 && W > innerHeight;  // a phone held sideways: its own layout, no zoom
-  e.classList.toggle("phone", ph); e.style.height = ph ? H + "px" : ""; e.classList.toggle("narrow", W < 1000 && !ph); if(W < 1000) return;
+  e.style.zoom = 1; e.style.width = ""; e.style.height = ""; const ph = innerHeight < 560 && W > innerHeight;  // a phone held sideways: its own layout
+  e.classList.toggle("phone", ph); document.documentElement.classList.toggle("crph", ph); e.classList.toggle("narrow", W < 1000 && !ph);
+  if(ph){ const z = Math.min(W / 800, H / 372); e.style.width = W / z + "px"; e.style.height = H / z + "px"; e.style.zoom = z; window.scrollTo(0, 0); return; }  // drawn for 800x372, scaled to the screen
+  if(W < 1000) return;
   let lo = .6, hi = 3; for(let k = 0; k < 11; k++){ const z = (lo + hi) / 2; e.style.width = W / z + "px"; (e.offsetHeight * z <= H && W / z >= 1180) ? lo = z : hi = z; }
   e.style.width = W / lo + "px"; e.style.zoom = lo; }
 
@@ -194,13 +200,14 @@ function view(){ bandStop(); kill(); on = false; const id = location.hash.replac
   c = C.find(x => x.id === id); layout(); sel = null; step = -1; on = false; rate = 1; climb = false; hide = false; loops = 0; last = -1; src = video("cover") ? "cover" : video("song") ? "song" : "band";
   const pv = video(src) || video("song");
   M.app.innerHTML = `<div class="cr sheet">
-    <div class="cr-t"><a class="cr-home" href="#/covers" aria-label="All songs">‹</a><h1>${esc(c.title)}</h1><nav class="cr-tabs">${[["song", "Song"], ["sts", "Steps"], ["th", "Theory"]].map(([k, t], n) => `<button class="${n ? "" : "on"}" data-crtab="${k}">${t}</button>`).join("")}</nav><span>${esc(c.facts || c.artist)}</span><p>${esc(c.count || "")}</p></div>
+    <div class="cr-t"><a class="cr-home" href="#/covers" aria-label="All songs">‹</a><h1>${esc(c.title)}</h1><nav class="cr-tabs">${[["song", "Song"], ["sts", "Steps"], ["th", "Theory"], ["opt", "Options"]].map(([k, t], n) => `<button class="${n ? "" : "on"}" data-crtab="${k}">${t}</button>`).join("")}</nav><button class="cr-fs" data-crfs aria-label="Full screen" title="Full screen">⛶</button><span>${esc(c.facts || c.artist)}</span><p>${esc(c.count || "")}</p></div>
     ${(c.steps || []).length ? `<div class="cr-sts">${c.steps.map((s, i) => `<button class="cr-st" data-crstep="${i}"><i>${i + 1}</i><span><b>${esc(s.t)}</b><small>${esc(s.s || "")}</small></span></button>`).join("")}</div>` : ""}
     <section class="cr-left"><div class="cr-song">${song()}</div><div class="cr-low">${c.pieces.some(p => p.picks) ? `<div class="cr-pickw"><h3>Picking hand${c.pickNote ? ` <small>${esc(c.pickNote)}</small>` : ""}</h3><div id="crPick"></div></div>` : ""}
       ${(c.tips || []).length ? `<ul class="cr-tips">${c.tips.map(([a, b]) => `<li><i>${esc(a)}</i> ${esc(b)}</li>`).join("")}</ul>` : ""}</div></section>
     <section class="cr-side"><div class="cr-v" id="crV">${pv ? `<button id="crPoster" aria-label="Play" style="background-image:url(https://i.ytimg.com/vi/${esc(pv.vid)}/hqdefault.jpg)"></button>` : ""}</div>
       <div class="cr-bar" id="crBar"></div>
       <div class="cr-sh"><div class="cr-shapes">${shapes()}</div>${Object.values(c.chords).some(d => d.easy) ? tg("creasy", easy ? "1" : "0", [["0", "Full"], ["1", "Easy"]]) : ""}</div></section>
+    <section class="cr-opts"></section>
     ${(c.theory || []).length ? `<section class="cr-th">${c.theory.map(x => `<div><h3>${esc(x.h)}</h3><p>${bold(x.t)}</p></div>`).join("")}${(c.tips || []).length ? `<ul class="cr-tips cr-tips2">${c.tips.map(([a, b]) => `<li><i>${esc(a)}</i> ${esc(b)}</li>`).join("")}</ul>` : ""}</section>` : ""}
   </div>`; bar(); shown = ""; pickBar(0, true); fit(); if(document.fonts) document.fonts.ready.then(fit); }
 
@@ -220,6 +227,7 @@ document.addEventListener("pointercancel", () => { drag = null; });
 const tab = k => { const e = $(".cr.sheet"); if(!e) return; e.dataset.tab = k; $$("[data-crtab]").forEach(b => b.classList.toggle("on", b.dataset.crtab === k)); };
 document.addEventListener("click", e => { if(!here() || !e.target.closest(".cr")) return; const q = s => e.target.closest(`[data-${s}]`); let x;
   if(x = q("crtab")) return tab(x.dataset.crtab);
+  if(q("crfs")){ const d = document.documentElement; (document.fullscreenElement ? document.exitFullscreen() : d.requestFullscreen ? d.requestFullscreen() : Promise.reject()).then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock("landscape").catch(() => {})).catch(() => {}); return; }
   if(q("crstep") && $(".cr.phone")) tab("song");
   if(e.target.closest("#crPlay")) return on ? stop() : start();
   if(e.target.closest("#crPoster")) return start();
