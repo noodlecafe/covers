@@ -13,9 +13,9 @@
 <title>Covers</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&family=Reenie+Beanie&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="app.css?v=1797553026">
-<link rel="stylesheet" href="cover.css?v=1797553026">
-<style>body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}.cr-list{padding:20px 18px 40px}.cr-list h1{font-size:34px;margin-bottom:18px}
+<link rel="stylesheet" href="app.css?v=1797553462">
+<link rel="stylesheet" href="cover.css?v=1797553462">
+<style>body{padding:env(safe-area-inset-top) max(env(safe-area-inset-right),6px) env(safe-area-inset-bottom) max(env(safe-area-inset-left),6px);min-height:0}html,body{width:100%;overflow-x:hidden}.cr-list{padding:20px 18px 40px}.cr-list h1{font-size:34px;margin-bottom:18px}
 .turn{display:none}@media(orientation:portrait) and (max-width:600px){body:has(.cr.sheet) .turn{display:block;position:fixed;left:0;right:0;bottom:0;padding:10px;text-align:center;background:var(--red);color:#fff;font:600 14px var(--body);z-index:9}}</style>
 </head>
 <body>
@@ -34,8 +34,8 @@
   window.MJ = {S: () => S, esc, app: document.getElementById("app"), toast, keep: f => f(), touch(){ S.activity[today()] = true; save(); }};
 })();
 </script>
-<script src="covers.js?v=1797553026"></script>
-<script src="cover.app.js?v=1797553026"></script>
+<script src="covers.js?v=1797553462"></script>
+<script src="cover.app.js?v=1797553462"></script>
 <script>
 const go = () => { if(!location.hash.startsWith("#/covers")) return location.replace("#/covers"); window.scrollTo(0, 0); window.COVERVIEW(); };
 addEventListener("hashchange", go); go();

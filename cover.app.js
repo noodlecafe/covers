@@ -183,7 +183,8 @@ function go(i){ const s = c.steps[i]; if(s.src) src = s.src; else if(video("cove
 function fit(){ const e = $(".cr.sheet"); if(!e) return; const W = document.documentElement.clientWidth, H = innerHeight - (document.querySelector(".top") || {offsetHeight: 0}).offsetHeight - 3;
   e.style.zoom = 1; e.style.width = ""; e.style.height = ""; const ph = innerHeight < 560 && W > innerHeight;  // a phone held sideways: its own layout
   e.classList.toggle("phone", ph); document.documentElement.classList.toggle("crph", ph); e.classList.toggle("narrow", W < 1000 && !ph);
-  if(ph){ const z = Math.min(W / 800, H / 372); e.style.width = W / z + "px"; e.style.height = H / z + "px"; e.style.zoom = z; window.scrollTo(0, 0); return; }  // drawn for 800x372, scaled to the screen
+  if(ph){ const b = getComputedStyle(document.body), px = k => parseFloat(b[k]) || 0, w = W - px("paddingLeft") - px("paddingRight"), h = H - px("paddingTop") - px("paddingBottom");  // minus the notch / rounded corners
+    const z = Math.min(w / 800, h / 372); e.style.width = w / z + "px"; e.style.height = h / z + "px"; e.style.zoom = z; window.scrollTo(0, 0); return; }
   if(W < 1000) return;
   let lo = .6, hi = 3; for(let k = 0; k < 11; k++){ const z = (lo + hi) / 2; e.style.width = W / z + "px"; (e.offsetHeight * z <= H && W / z >= 1180) ? lo = z : hi = z; }
   e.style.width = W / lo + "px"; e.style.zoom = lo; }
