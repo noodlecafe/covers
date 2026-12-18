@@ -170,7 +170,7 @@ function bar(){ const b = $("#crBar"); if(!b) return; const S = c.steps || [];
   const o = $(".cr-opts"); if(o) o.innerHTML = `<button class="cr-opt${climb ? " on" : ""}" data-crclimb>Speed up</button><p>While a part loops: a bit faster every 4 times, up to full speed.</p>
     <button class="cr-opt${hide ? " on" : ""}" data-crhide>Hide chords</button><p>Play it from memory. Tap a chord to peek.</p>
     ${Object.values(c.chords).some(d => d.easy) ? `${tg("creasy", easy ? "1" : "0", [["0", "Full"], ["1", "Easy"]])}<p>Full = the shapes he plays. Easy = fewer strings, same sound.</p>` : ""}
-    <button class="cr-opt" data-crfs>Full screen</button><p>Hides the browser bars. Best: add this page to your home screen, it then opens like an app.</p>`;
+    <button class="cr-opt" data-crfs>Full screen</button><p>Hides the browser bars. Best: add this page to your home screen, it then opens like an app.</p>${window.APPV ? `<span></span><p class="cr-ver">Version ${esc(window.APPV)}</p>` : ""}`;
   const d = seen().steps || {}, nx = S.findIndex((_, i) => !d[i + 1]);
   $$(".cr-st").forEach((e, i) => { e.classList.toggle("done", !!d[i + 1]); e.classList.toggle("now", i === (step >= 0 ? step : nx)); e.querySelector("i").textContent = d[i + 1] ? "✓" : i + 1; });
   $$(".cr-c").forEach(e => { const i = +e.dataset.i; e.classList.toggle("in", !!sel && i >= sel[0] && i <= sel[1]); });
